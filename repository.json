@@ -1,5 +1,5 @@
 {
-    "version": "1.0.19",
+    "version": "1.0.20",
     "categories": [{
         "display_name": "System",
         "extensions": [{
@@ -371,6 +371,40 @@
                     "env": {
                         "PORT": "3000:Port",
                         "LOG_LEVEL": "info:Log Level"
+                    }
+                }
+            }
+        },
+        {
+            "author": "Linvale",
+            "display_name": "FlightDeck for Roon",
+            "description": "Browse and control Roon zones on your home network from a browser on port 8440. Install only if you have no FlightDeck server.",
+            "image": {
+                "repo": "rheos/roon-extension-flightdeck",
+                "tags": {
+                    "amd64": "latest",
+                    "arm64": "latest"
+                },
+                "config": {
+                    "Env": [
+                        "FLIGHTDECK_PORT=8440",
+                        "FLIGHTDECK_DATA=/data",
+                        "FLIGHTDECK_BROWSE=1"
+                    ],
+                    "Volumes": {
+                        "/data": {}
+                    },
+                    "HostConfig": {
+                        "Binds": [ "roon-extension-flightdeck-data:/data" ],
+                        "Init": true,
+                        "ReadonlyRootfs": true,
+                        "CapDrop": [ "ALL" ],
+                        "SecurityOpt": [ "no-new-privileges:true" ],
+                        "PidsLimit": 128,
+                        "Memory": 536870912,
+                        "Tmpfs": {
+                            "/tmp": "rw,nosuid,nodev,noexec,size=64m"
+                        }
                     }
                 }
             }
