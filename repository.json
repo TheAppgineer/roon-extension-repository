@@ -1,5 +1,5 @@
 {
-    "version": "1.0.19",
+    "version": "1.0.20",
     "categories": [{
         "display_name": "System",
         "extensions": [{
@@ -242,7 +242,15 @@
                 },
                 "binds": [
                     "/home/node/config.json"
-                ]
+                ],
+                "config": {
+                    "Volumes": {
+                        "/data": {}
+                    },
+                    "HostConfig": {
+                        "Binds": [ "roon-extension-rheos-v2-data:/data" ]
+                    }
+                }
             }
         }]
     },
